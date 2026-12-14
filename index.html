@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172b3a">
+<title>English Journey — A2 to C1</title>
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--ink:#182b36;--muted:#667781;--line:#e2e9e6;--green:#176b52;--green2:#dff2e9;--blue:#e8f0f7;--gold:#fff3d8;--shadow:0 8px 24px rgba(25,55,45,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:#172b3a;color:#fff;padding:24px 18px 22px;border-radius:0 0 24px 24px}
+.wrap{max-width:760px;margin:auto;padding:0 14px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b7d6c9;font-weight:700}
+h1{font-size:26px;line-height:1.15;margin:7px 0}header p{margin:8px 0 0;color:#d3e0e5;font-size:14px}
+.progressline{height:8px;background:#405461;border-radius:99px;margin-top:18px;overflow:hidden}.progressline span{display:block;height:100%;background:#73d5a7;width:0}
+.stats{display:flex;gap:10px;margin-top:12px}.stat{background:#263e4d;border-radius:12px;padding:9px 12px;flex:1;font-size:12px;color:#d5e4e8}.stat strong{display:block;font-size:19px;color:#fff}
+nav{display:flex;gap:7px;overflow:auto;padding:14px 0 8px;position:sticky;top:0;background:var(--bg);z-index:5}
+nav button{border:0;border-radius:999px;padding:11px 14px;background:#e6ece9;color:#344a50;font-weight:700;white-space:nowrap;font-size:13px}
+nav button.active{background:var(--green);color:white}
+main{padding-bottom:38px}.panel{display:none}.panel.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:10px 0;box-shadow:var(--shadow)}
+h2{font-size:20px;margin:8px 0 4px}h3{font-size:16px;margin:0 0 5px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.tag{display:inline-block;background:var(--green2);color:#155b45;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}.task input{width:23px;height:23px;accent-color:var(--green);flex:0 0 auto;margin:1px 0}
+.task label{flex:1}.task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+button,.btn{cursor:pointer}.primary{border:0;background:var(--green);color:white;padding:13px 16px;border-radius:13px;font-weight:750;width:100%;font-size:15px}
+.secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 13px;border-radius:11px;font-weight:700}
+.pill{font-size:11px;color:#52656c;background:#eef2f1;border-radius:99px;padding:4px 8px}
+.moment{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.moment time{font-weight:800;color:var(--green);font-size:13px}
+.content{padding:13px 0;border-top:1px solid var(--line)}.content a{color:var(--green);font-weight:750;text-decoration:none}.content p{margin:5px 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.filters button{border:1px solid var(--line);background:white;padding:8px 11px;border-radius:99px;font-size:12px}.filters button.selected{background:var(--green);color:white}
+.week{border-top:1px solid var(--line);padding:13px 0}.week summary{cursor:pointer;font-weight:750}.week p{font-size:13px;color:var(--muted);margin:7px 0}.week .focus{color:var(--green);font-weight:700}
+.tip{background:var(--blue);padding:13px;border-radius:13px;font-size:13px}.gold{background:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:600px){.wrap{padding:0 22px}.card{padding:20px}header{padding:30px 22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="eyebrow">Seu plano pessoal de idiomas</div>
+ <h1>English Journey <span style="color:#83d9ad">A2 → C1</span></h1>
+ <p>20 minutos de prática ativa por dia. Um passo consistente em direção à conversação confiante.</p>
+ <div class="progressline"><span id="overallBar"></span></div>
+ <div class="stats">
+  <div class="stat"><strong id="streak">0 🔥</strong>dias seguidos</div>
+  <div class="stat"><strong id="weekCount">0/7</strong>dias nesta semana</div>
+  <div class="stat"><strong id="doneCount">0</strong>tarefas concluídas hoje</div>
+ </div>
+</div></header>
+<div class="wrap">
+<nav aria-label="Navegação principal">
+ <button class="active" data-tab="today">Hoje</button><button data-tab="routine">Tempos mortos</button><button data-tab="library">Barril de conteúdos</button><button data-tab="plan">Planner</button>
+</nav>
+<main>
+<section class="panel active" id="today">
+ <div class="row"><div><span class="tag" id="weekTag">SEMANA 1</span><h2>Seu inglês de hoje</h2></div><span class="pill" id="dateLabel"></span></div>
+ <p class="sub" id="todayTheme"></p>
+ <div class="card">
+  <h3>Missão ativa · 20 minutos</h3><p class="sub" id="activeIntro">Faça na ordem. O importante é falar, não falar perfeitamente.</p>
+  <div id="dailyTasks"></div>
+  <button class="primary" id="finishBtn">Concluir prática de hoje</button>
+  <p class="sub" id="finishMsg" style="margin:10px 0 0"></p>
+ </div>
+ <div class="card"><h3>Frase útil do dia</h3><p style="font-size:20px;font-weight:750;margin:8px 0" id="phrase"></p><p class="sub" id="phraseMeaning"></p><button class="secondary" onclick="speakPhrase()">🔊 Ouvir frase</button></div>
+ <div class="tip"><strong>Regra de ouro:</strong> compreenda a mensagem primeiro. Anote apenas 2–3 expressões que realmente usaria e transforme-as em frases suas.</div>
+</section>
+<section class="panel" id="routine">
+ <h2>Seus tempos mortos</h2><p class="sub">Use como oportunidades flexíveis, não como uma agenda rígida. Ajuste os horários à sua rotina real.</p>
+ <div class="card" id="moments"></div>
+ <div class="card"><h3>Pequenas missões de imersão</h3>
+  <div class="task"><input type="checkbox" id="micro1"><label for="micro1"><b>Think in English</b><small>Descreva mentalmente o que está fazendo: “I'm getting ready for work.”</small></label></div>
+  <div class="task"><input type="checkbox" id="micro2"><label for="micro2"><b>Search your day</b><small>Pesquise em inglês uma palavra de algo que viu, usou ou conversou hoje.</small></label></div>
+  <div class="task"><input type="checkbox" id="micro3"><label for="micro3"><b>Talk to yourself</b><small>Fale por 60 segundos: o que aconteceu, o que pensa e o que fará amanhã.</small></label></div>
+  <div class="task"><input type="checkbox" id="micro4"><label for="micro4"><b>Digital immersion</b><small>Use celular, buscas e recomendações em inglês. Interaja com conteúdo que deseja receber.</small></label></div>
+ </div>
+</section>
+<section class="panel" id="library">
+ <h2>Seu barril de conteúdos</h2><p class="sub">Materiais selecionados para começar no A2 e avançar gradualmente. Escolha um item, não perca tempo procurando.</p>
+ <div class="filters" id="filters">
+  <button class="selected" data-filter="all">Todos</button><button data-filter="video">Vídeos</button><button data-filter="audio">Podcasts / áudio</button><button data-filter="series">Séries</button><button data-filter="text">Textos</button>
+ </div>
+ <div class="filters" id="durations"><button class="selected" data-duration="all">Qualquer duração</button><button data-duration="short">Até 10 min</button><button data-duration="medium">10–30 min</button><button data-duration="long">Mais de 30 min</button></div>
+ <div class="card" id="libraryItems"></div>
+ <div class="tip gold"><b>Como usar:</b> primeiro assista/ouça sem interromper para captar a ideia. Na segunda passagem, use legenda ou transcrição em inglês. Extraia poucas frases e repita-as em voz alta.</div>
+</section>
+<section class="panel" id="plan">
+ <h2>Planner de 12 semanas</h2><p class="sub">Temas cotidianos para desenvolver autonomia, fluência e confiança. Repita o ciclo com conteúdos mais difíceis na segunda rodada.</p>
+ <div class="card"><div class="row"><b>Progresso semanal</b><span id="planProgress" class="tag">0 de 7 dias</span></div><div class="progressline" style="background:#e8eeeb"><span id="weekBar" style="background:#176b52"></span></div></div>
+ <div class="card" id="weeks"></div>
+ <div class="tip"><b>Conversação é prioridade:</b> duas ou três vezes por semana, troque a atividade de fala sozinho por uma conversa real de 10–20 minutos com professor, parceiro linguístico ou ferramenta de voz. Prepare perguntas, mas evite decorar respostas inteiras.</div>
+</section>
+</main>
+<footer>Seu progresso fica salvo somente neste navegador, neste dispositivo. English Journey · A2 → C1</footer>
+</div>
+<script>
+const plan = [
+["Apresentações e identidade","Apresentar-se, falar de origem, família, trabalho, gostos e objetivos.","Recorde: grave uma apresentação de 60 segundos e depois de 2 minutos."],
+["Rotina e hábitos","Descrever seu dia, horários, frequência e responsabilidades.","Recorde: explique sua rotina sem ler, usando first, then, after that e usually."],
+["Casa, família e relacionamentos","Falar sobre casa, tarefas, convivência e pessoas importantes.","Recorde: conte uma pequena história sobre sua família."],
+["Comida, compras e serviços","Pedir comida, fazer compras, comparar opções e resolver problemas simples.","Recorde: simule um pedido e uma reclamação educada."],
+["Cidade, direções e transporte","Pedir e dar direções, falar de deslocamentos e transporte.","Recorde: explique como chegar a um lugar conhecido."],
+["Viagens e hospedagem","Aeroporto, hotel, reservas, imigração e imprevistos.","Recorde: simule check-in e explique um problema de viagem."],
+["Saúde e situações inesperadas","Descrever sintomas comuns, pedir ajuda e explicar o que aconteceu.","Recorde: explique uma situação inesperada com começo, meio e fim."],
+["Opiniões e preferências","Concordar, discordar com educação, justificar escolhas e comparar.","Recorde: dê sua opinião e apresente duas razões."],
+["Histórias e experiências passadas","Narrar acontecimentos, experiências e planos; organizar uma história.","Recorde: conte uma experiência marcante usando passado."],
+["Aprendizagem e conversas sociais","Manter conversa, fazer perguntas de seguimento e demonstrar interesse.","Recorde: mantenha uma conversa de cinco minutos sem mudar para português."],
+["Trabalho e colaboração","Falar de responsabilidades, reuniões, prazos, problemas e soluções.","Recorde: explique um projeto e peça esclarecimentos em uma reunião."],
+["Planos, possibilidades e entrevistas","Falar de metas, hipóteses, competências e planos profissionais.","Recorde: faça uma entrevista simulada e responda perguntas abertas."]
+];
+const phrases = [
+["I'd like to tell you a little about myself.","Eu gostaria de falar um pouco sobre mim."],
+["I usually start my day with a cup of coffee.","Normalmente começo meu dia com uma xícara de café."],
+["Could you tell me a little more about that?","Você poderia me contar um pouco mais sobre isso?"],
+["I'm looking for something that fits my needs.","Estou procurando algo que atenda às minhas necessidades."],
+["Could you tell me how to get to the city centre?","Você poderia me dizer como chegar ao centro da cidade?"],
+["I have a reservation under my name.","Tenho uma reserva em meu nome."],
+["I'm not feeling well. Could you help me?","Não estou me sentindo bem. Você poderia me ajudar?"],
+["I see your point, but I have a different opinion.","Entendo seu ponto, mas tenho uma opinião diferente."],
+["One of the most interesting things I've ever done was...","Uma das coisas mais interessantes que já fiz foi..."],
+["What do you mean by that?","O que você quer dizer com isso?"],
+["Let me explain what I'm working on.","Deixe-me explicar no que estou trabalhando."],
+["In the long term, I'd like to work abroad.","A longo prazo, gostaria de trabalhar no exterior."]
+];
+const library = [
+{type:"video",dur:"short",level:"A2–B1",title:"VOA Learning English — Let's Learn English",desc:"Vídeos curtos com situações cotidianas e fala mais lenta.",url:"https://learningenglish.voanews.com/"},
+{type:"video",dur:"short",level:"A2–B2",title:"BBC Learning English — English in a Minute",desc:"Uma expressão ou estrutura por vídeo. Faça shadowing.",url:"https://www.bbc.co.uk/learningenglish"},
+{type:"video",dur:"medium",level:"A2–B2",title:"Easy English — Street Interviews",desc:"Entrevistas reais com legendas em inglês; ótimo para perguntas e respostas.",url:"https://www.youtube.com/@EasyEnglishVideos"},
+{type:"audio",dur:"short",level:"A2–B1",title:"VOA — Learning English Podcast",desc:"Escute primeiro sem texto; depois confira palavras-chave.",url:"https://learningenglish.voanews.com/z/1689"},
+{type:"audio",dur:"medium",level:"A2–B2",title:"British Council — Listening",desc:"Escolha atividades A2 e B1; responda às perguntas depois de ouvir.",url:"https://learnenglish.britishcouncil.org/skills/listening"},
+{type:"audio",dur:"medium",level:"B1–C1",title:"Luke's English Podcast",desc:"Use episódios selecionados e trechos curtos quando já estiver confortável em B1/B2.",url:"https://teacherluke.co.uk/"},
+{type:"series",dur:"medium",level:"A2–B1",title:"Young Sheldon",desc:"Comece com cenas de 3–5 minutos. Áudio original + legenda em inglês; reveja cenas.",url:"https://www.netflix.com/"},
+{type:"series",dur:"medium",level:"A2–B1",title:"Everybody Hates Chris",desc:"Humor e situações familiares. Trabalhe expressões recorrentes, não cada palavra.",url:"https://www.netflix.com/"},
+{type:"series",dur:"medium",level:"B1–B2",title:"Crime / investigation series",desc:"Mantenha seu interesse por investigação criminal; escolha episódios conhecidos e reveja cenas com legenda em inglês.",url:"https://www.netflix.com/"},
+{type:"text",dur:"short",level:"A2–B1",title:"British Council — Reading",desc:"Textos graduados por nível com exercícios de compreensão.",url:"https://learnenglish.britishcouncil.org/skills/reading"},
+{type:"text",dur:"short",level:"B1–B2",title:"Simple English Wikipedia",desc:"Leia sobre arte, ciência e tecnologia; resuma em três frases orais.",url:"https://simple.wikipedia.org/"},
+{type:"video",dur:"long",level:"B1–C1",title:"Tim Keller / John Piper / D. A. Carson",desc:"Palestras e sermões: comece por trechos de 5 minutos com transcrição ou legendas.",url:"https://www.youtube.com/"},
+{type:"video",dur:"long",level:"B1–C1",title:"Martin Fowler / Robert C. Martin",desc:"Talks sobre software design e arquitetura. Primeiro entenda a ideia geral.",url:"https://martinfowler.com/"},
+{type:"video",dur:"medium",level:"B1–C1",title:"AI / Software Engineering talks",desc:"Vídeos explicativos sobre IA, RAG e desenvolvimento; use legendas em inglês.",url:"https://www.youtube.com/"},
+{type:"text",dur:"medium",level:"B1–C1",title:"The Gospel Coalition — Articles",desc:"Leitura teológica para uma fase posterior; extraia argumentos e conectores.",url:"https://www.thegospelcoalition.org/"},
+{type:"text",dur:"medium",level:"B1–C1",title:"Martin Fowler — Articles",desc:"Leitura técnica progressiva; anote expressões profissionais completas.",url:"https://martinfowler.com/articles.html"}
+];
+const dayNames=["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+const today=new Date(); const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const startOfWeek=d=>{let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const baseMonday=new Date(2026,11,14);baseMonday.setHours(0,0,0,0);
+let saved={};try{saved=JSON.parse(localStorage.getItem("englishJourneyA2C1")||"{}")}catch(e){}
+function save(){localStorage.setItem("englishJourneyA2C1",JSON.stringify(saved))}
+function weekIndex(){let diff=Math.floor((startOfWeek(today)-baseMonday)/604800000);return Math.max(0,Math.min(11,diff))}
+function weekNo(){let diff=Math.floor((startOfWeek(today)-baseMonday)/604800000);return diff<0?1:Math.min(12,diff+1)}
+function dayTasks(){let d=today.getDay();return [
+["Listening · 5 min","Ouça um trecho curto duas vezes. Na primeira, capture a ideia; na segunda, perceba 2 expressões."],
+["Shadowing · 5 min","Escolha 3–5 frases. Pause, repita imitando ritmo e entonação; grave uma tentativa."],
+["Speaking · 5 min","Responda em voz alta: “What happened today?”, “Why do I think that?” e uma pergunta do tema."],
+["Sentence mining · 5 min","Anote 2 frases completas. Troque informações para criar frases verdadeiras sobre sua vida."]
+]}
+const w=weekIndex(), day=today.getDay(), tasks=dayTasks(), phrase=phrases[w];
+document.getElementById("dateLabel").textContent=today.toLocaleDateString("pt-BR",{day:"2-digit",month:"short"});
+document.getElementById("weekTag").textContent=`SEMANA ${weekNo()}`;
+document.getElementById("todayTheme").textContent=`Tema: ${plan[w][0]} — ${plan[w][1]}`;
+document.getElementById("phrase").textContent=phrase[0];document.getElementById("phraseMeaning").textContent=phrase[1];
+const taskWrap=document.getElementById("dailyTasks");
+tasks.forEach((t,i)=>{let id=`${dateKey(today)}-task-${i}`;let checked=!!saved[id];taskWrap.insertAdjacentHTML("beforeend",`<div class="task"><input type="checkbox" id="${id}" ${checked?"checked":""}><label for="${id}"><b>${t[0]}</b><small>${t[1]}</small></label></div>`);taskWrap.lastElementChild.querySelector("input").addEventListener("change",e=>{saved[id]=e.target.checked;save();refresh()})});
+document.getElementById("finishBtn").onclick=()=>{let all=tasks.every((_,i)=>saved[`${dateKey(today)}-task-${i}`]);if(!all){document.getElementById("finishMsg").textContent="Complete as quatro etapas para fechar sua prática de hoje.";return}saved.completed=saved.completed||{};saved.completed[dateKey(today)]=true;save();refresh();document.getElementById("finishMsg").textContent="Prática de hoje concluída. Great job!"};
+function speakPhrase(){if("speechSynthesis"in window){let u=new SpeechSynthesisUtterance(phrase[0]);u.lang="en-US";speechSynthesis.speak(u)}}
+document.getElementById("moments").innerHTML=[
+["Ao acordar","2–3 minutos: diga em inglês três coisas que fará hoje."],["Banho","Podcast ou áudio curto; não precisa olhar para a tela."],["Café da manhã","Um vídeo curto do VOA ou BBC Learning English."],["Deslocamento","Sua série de investigação criminal em inglês. Comece com legenda em inglês e cenas conhecidas."],["No trabalho","Pesquise em inglês um termo que apareceu no seu trabalho ou estudo."],["Volta para casa","Reescute o áudio ou reveja uma cena sem legenda em português."],["Com a família","Faça uma descrição oral curta do seu dia ou pratique mentalmente."],["Antes de dormir","Recorde cinco expressões e formule uma frase com cada uma."]
+].map(x=>`<div class="moment"><time>${x[0]}</time><div>${x[1]}</div></div>`).join("");
+["micro1","micro2","micro3","micro4"].forEach(id=>{let el=document.getElementById(id);el.checked=!!saved[dateKey(today)+"-"+id];el.addEventListener("change",()=>{saved[dateKey(today)+"-"+id]=el.checked;save()})});
+let filter="all",duration="all";
+function renderLibrary(){document.getElementById("libraryItems").innerHTML=library.filter(x=>(filter==="all"||x.type===filter)&&(duration==="all"||x.dur===duration)).map(x=>`<div class="content"><div class="row"><span class="tag">${x.level}</span><span class="pill">${({short:"Até 10 min",medium:"10–30 min",long:"Mais de 30 min"})[x.dur]}</span></div><h3 style="margin-top:8px">${x.title}</h3><p>${x.desc}</p><a href="${x.url}" target="_blank" rel="noopener">Abrir recurso ↗</a></div>`).join("")}
+document.querySelectorAll("#filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");filter=b.dataset.filter;renderLibrary()});
+document.querySelectorAll("#durations button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#durations button").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");duration=b.dataset.duration;renderLibrary()});
+renderLibrary();
+document.getElementById("weeks").innerHTML=plan.map((p,i)=>`<details class="week" ${i===w?"open":""}><summary>Semana ${i+1} · ${p[0]}</summary><p>${p[1]}</p><p class="focus">${p[2]}</p><p><b>Vocabulário-chave:</b> perguntas abertas, conectores, expressões de tempo e frases de seguimento adequadas ao tema.</p></details>`).join("");
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
+function refresh(){
+ let keys=tasks.map((_,i)=>saved[`${dateKey(today)}-task-${i}`]);let n=keys.filter(Boolean).length;document.getElementById("doneCount").textContent=n;
+ let monday=startOfWeek(today),count=0;for(let i=0;i<7;i++){let d=new Date(monday);d.setDate(d.getDate()+i);if(saved.completed&&saved.completed[dateKey(d)])count++}
+ document.getElementById("weekCount").textContent=`${count}/7`;document.getElementById("planProgress").textContent=`${count} de 7 dias`;document.getElementById("weekBar").style.width=(count/7*100)+"%";
+ let streak=0;let cursor=new Date(today);if(!(saved.completed&&saved.completed[dateKey(cursor)]))cursor.setDate(cursor.getDate()-1);
+ while(saved.completed&&saved.completed[dateKey(cursor)]){streak++;cursor.setDate(cursor.getDate()-1);if(streak>500)break}
+ document.getElementById("streak").textContent=streak+" 🔥";document.getElementById("overallBar").style.width=Math.min(100,(count+Math.max(0,weekNo()-1)*7)/84*100)+"%";
+}
+refresh();
+</script>
+</body></html>
